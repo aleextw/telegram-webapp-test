@@ -1,0 +1,1 @@
+import{zn as e}from"./index-B4ABD2ch.js";var n=e();function o(){return(0,n.jsx)("div",{className:"p-2",children:(0,n.jsx)("h3",{children:"Welcome Home!"})})}export{o as component};
