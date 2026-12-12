@@ -1,0 +1,30 @@
+import { z } from "zod"
+
+export const itemSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  status: z.string(),
+  listId: z.string(),
+  label: z.string(),
+})
+
+export type Item = z.infer<typeof itemSchema>
+
+export const itemCreateSchema = itemSchema.omit({ id: true })
+
+export type ItemCreate = z.infer<typeof itemCreateSchema>
+
+export const itemUpdateSchema = itemSchema.partial().omit({ id: true })
+
+export type ItemUpdate = z.infer<typeof itemUpdateSchema>
+
+export const labelSchema = z.object({
+  value: z.string(),
+  label: z.string(),
+})
+
+export const statusSchema = z.object({
+  value: z.string(),
+  label: z.string(),
+})
