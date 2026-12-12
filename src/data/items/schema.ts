@@ -7,15 +7,18 @@ export const itemSchema = z.object({
   status: z.string(),
   listId: z.string(),
   label: z.string(),
+  updatedAt: z.date(),
 })
 
 export type Item = z.infer<typeof itemSchema>
 
-export const itemCreateSchema = itemSchema.omit({ id: true })
+export const itemCreateSchema = itemSchema.omit({ id: true, updatedAt: true })
 
 export type ItemCreate = z.infer<typeof itemCreateSchema>
 
-export const itemUpdateSchema = itemSchema.partial().omit({ id: true })
+export const itemUpdateSchema = itemSchema
+  .partial()
+  .omit({ id: true, updatedAt: true })
 
 export type ItemUpdate = z.infer<typeof itemUpdateSchema>
 

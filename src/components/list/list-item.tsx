@@ -13,6 +13,7 @@ import { badgeColors, labels } from "@/data/items/data"
 import ListItemDialog from "./list-item-dialog"
 import { useState } from "react"
 import { statuses } from "@/data/items/data"
+import { formatDate } from "@/utils/datetime"
 
 export type ListItemProps = {
   item: ItemSchema
@@ -47,7 +48,9 @@ export default function ListItem({ item }: ListItemProps) {
             </Badge>
           )}
         </div>
-        <div className="pr-8 text-muted-foreground">2026-10-10</div>
+        <div className="pr-8 text-muted-foreground">
+          {formatDate(item.updatedAt)}
+        </div>
       </ItemFooter>
       <ListItemDialog
         key={item.id}

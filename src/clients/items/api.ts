@@ -25,16 +25,21 @@ const items = Array.from({ length: 100 }, () => ({
   status: faker.helpers.arrayElement(statuses).value,
   listId: `LIST-${faker.number.int({ min: 1000, max: 9999 })}`,
   label: faker.helpers.arrayElement(labels).value,
+  updatedAt: faker.date.past(),
 }))
 
 export async function getItems() {
-  return z.array(itemSchema).parse(items)
+  return z
+    .array(itemSchema)
+    .parse(items)
+    .toSorted((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
 }
 
 export async function createItem(item: ItemCreate): Promise<Item> {
   const newItem = itemSchema.parse({
     ...itemCreateSchema.parse(item),
     id: `ITEM-${faker.number.int({ min: 1000, max: 9999 })}`,
+    updatedAt: Date.now(),
   })
   items.push(newItem)
   return newItem
@@ -44,12 +49,13 @@ export async function updateItem(
   id: string,
   item: ItemUpdate
 ): Promise<Item | null> {
-  await sleep(5000)
+  await sleep(1000)
   const index = items.findIndex((i) => i.id === id)
   if (index === -1) return null
   const updatedItem = itemSchema.parse({
     ...items[index],
     ...itemUpdateSchema.parse(item),
+    updatedAt: new Date(),
   })
   items[index] = updatedItem
   return updatedItem
