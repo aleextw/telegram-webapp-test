@@ -9,7 +9,7 @@ export function Navbar() {
   const isIndexPage = location.pathname === "/"
 
   return (
-    <header className="h-16">
+    <header className="mt-4 h-8">
       <nav className="flex h-full items-center px-6">
         {!isIndexPage && (
           <Button
