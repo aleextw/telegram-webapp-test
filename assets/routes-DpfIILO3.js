@@ -1,1 +1,0 @@
-import{zn as e}from"./index-Cx25ZOIW.js";var n=e();function o(){return(0,n.jsx)("div",{className:"p-2",children:(0,n.jsx)("h3",{children:"Welcome Home!"})})}export{o as component};
