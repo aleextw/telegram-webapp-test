@@ -27,10 +27,12 @@ function ItemsPage() {
     return <span>Error: {error.message}</span>
   }
   return (
-    <div className="hidden h-full flex-1 flex-col gap-8 p-8 pt-0 md:flex">
+    <div className="flex h-full flex-1 flex-col gap-2 p-2 pt-0">
       <div className="flex items-center justify-between gap-2">
-        <div className="flex flex-col gap-1">
-          <h2 className="text-2xl font-semibold tracking-tight">My Tasks</h2>
+        <div className="w-full">
+          <h2 className="text-center text-2xl font-semibold tracking-tight">
+            My Tasks
+          </h2>
         </div>
       </div>
       <ListGroup items={items} />

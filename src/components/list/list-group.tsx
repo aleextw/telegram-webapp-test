@@ -21,7 +21,7 @@ export default function ListGroup({ items }: { items: Item[] }) {
           setFilter([query, statusFilter, labelFilter])
         }}
       />
-      <ScrollArea className="h-[calc(100dvh-12rem)] w-full shrink-0">
+      <ScrollArea className="h-[calc(100vh-12rem)] w-full shrink-0">
         {items
           .filter((item) => {
             const [query, statusFilter, labelFilter] = filter
