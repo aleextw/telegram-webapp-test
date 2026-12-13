@@ -17,7 +17,13 @@ export default function useUpdateItem() {
 
       // Update the matching item
       context.client.setQueryData<Item[]>(["items"], (old) =>
-        old?.map((item) => (item.id === id ? { ...item, itemUpdate } : item))
+        old
+          ?.map((item) =>
+            item.id === id
+              ? { ...item, itemUpdate, updatedAt: new Date() }
+              : item
+          )
+          .toSorted((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime())
       )
 
       return { previousItems }

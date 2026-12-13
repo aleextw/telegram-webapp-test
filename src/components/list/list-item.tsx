@@ -44,6 +44,11 @@ export default function ListItem({ item }: ListItemProps) {
     mutation.mutate({ id: item.id, itemUpdate: { status: "cancelled" } })
   }
 
+  const DoneIcon = statuses.find((status) => status.value === "done")?.icon
+  const CancelIcon = statuses.find(
+    (status) => status.value === "cancelled"
+  )?.icon
+
   return (
     <SwipeItem
       key={item.id}
@@ -64,6 +69,7 @@ export default function ListItem({ item }: ListItemProps) {
           className="rounded-xl bg-sky-500 text-white"
           onClick={markAsDone}
         >
+          {DoneIcon && <DoneIcon />}
           Done
         </SwipeAction>
       </SwipeActions>
@@ -73,6 +79,7 @@ export default function ListItem({ item }: ListItemProps) {
           className="rounded-xl bg-red-500 text-white"
           onClick={markAsCancelled}
         >
+          {CancelIcon && <CancelIcon />}
           Cancel
         </SwipeAction>
       </SwipeActions>
