@@ -33,8 +33,8 @@ export const statuses = [
     color: "green",
   },
   {
-    value: "canceled",
-    label: "Canceled",
+    value: "cancelled",
+    label: "Cancelled",
     icon: CircleOff,
     color: "purple",
   },

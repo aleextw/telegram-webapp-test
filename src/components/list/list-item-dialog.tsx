@@ -23,10 +23,9 @@ import { Textarea } from "@/components/ui/textarea"
 import type { Item } from "@/data/items/schema"
 import { useState } from "react"
 import { statuses, labels } from "@/data/items/data"
-import { useQueryClient, useMutation } from "@tanstack/react-query"
-import { updateItem } from "@/clients/items/api"
 import { Spinner } from "../ui/spinner"
 import { toast } from "@/components/ui/toast"
+import useUpdateItem from "@/hooks/items/update-items"
 
 export type ListItemDialogProps = {
   item: Item
@@ -43,17 +42,8 @@ export default function ListItemDialog({
   const [description, setDescription] = useState<string>(item.description)
   const [status, setStatus] = useState<string>(item.status)
   const [label, setLabel] = useState<string>(item.label)
-  const queryClient = useQueryClient()
 
-  const mutation = useMutation({
-    mutationFn: () => {
-      return updateItem(item.id, { title, description, status, label })
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["items"] })
-      onOpenChange(false)
-    },
-  })
+  const mutation = useUpdateItem()
 
   return (
     <Dialog
@@ -158,7 +148,10 @@ export default function ListItemDialog({
               type="submit"
               disabled={mutation.isPending}
               onClick={() => {
-                const promise = mutation.mutateAsync()
+                const promise = mutation.mutateAsync({
+                  id: item.id,
+                  itemUpdate: { title, description, status, label },
+                })
                 toast.promise(promise, {
                   loading: "Updating item...",
                   success: "Successfully updated item!",

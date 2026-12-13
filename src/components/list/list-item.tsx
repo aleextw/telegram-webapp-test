@@ -22,7 +22,7 @@ import {
   SwipeContent,
   SwipeItem,
 } from "@/components/swipe-actions"
-
+import useUpdateItem from "@/hooks/items/update-items"
 export type ListItemProps = {
   item: ItemSchema
 }
@@ -33,6 +33,16 @@ export default function ListItem({ item }: ListItemProps) {
 
   const status = statuses.find((l) => l.value === item.status)
   const label = labels.find((l) => l.value === item.label)
+
+  const mutation = useUpdateItem()
+
+  async function markAsDone() {
+    mutation.mutate({ id: item.id, itemUpdate: { status: "done" } })
+  }
+
+  async function markAsCancelled() {
+    mutation.mutate({ id: item.id, itemUpdate: { status: "cancelled" } })
+  }
 
   return (
     <SwipeItem
@@ -52,25 +62,18 @@ export default function ListItem({ item }: ListItemProps) {
       <SwipeActions side="left" fullSwipe>
         <SwipeAction
           className="rounded-xl bg-sky-500 text-white"
-          onClick={() => {}}
+          onClick={markAsDone}
         >
-          Archive
+          Done
         </SwipeAction>
       </SwipeActions>
 
       <SwipeActions side="right" fullSwipe>
         <SwipeAction
-          className="rounded-xl bg-green-500 text-white"
-          onClick={() => {}}
-        >
-          "Flag"
-        </SwipeAction>
-
-        <SwipeAction
           className="rounded-xl bg-red-500 text-white"
-          onClick={() => {}}
+          onClick={markAsCancelled}
         >
-          Delete
+          Cancel
         </SwipeAction>
       </SwipeActions>
 
@@ -82,6 +85,9 @@ export default function ListItem({ item }: ListItemProps) {
           </ItemContent>
           <ItemActions>
             <Badge className={badgeColors[status?.color || "blue"]}>
+              {status?.icon && (
+                <status.icon className="size-4 text-muted-foreground" />
+              )}
               {status?.label || ""}
             </Badge>
             <ChevronRightIcon />
