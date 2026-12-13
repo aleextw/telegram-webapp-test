@@ -22,7 +22,7 @@ import {
   SwipeContent,
   SwipeItem,
 } from "@/components/swipe-actions"
-import useUpdateItem from "@/hooks/items/update-items"
+import useUpdateItem from "@/hooks/items/update-item"
 export type ListItemProps = {
   item: ItemSchema
 }
@@ -115,7 +115,7 @@ export default function ListItem({ item }: ListItemProps) {
             </div>
           </ItemFooter>
           <ListItemDialog
-            key={item.id}
+            mode={"edit"}
             item={item}
             isOpen={isOpen}
             onOpenChange={setIsOpen}

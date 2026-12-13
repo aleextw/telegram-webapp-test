@@ -25,46 +25,96 @@ import { useState } from "react"
 import { statuses, labels } from "@/data/items/data"
 import { Spinner } from "../ui/spinner"
 import { toast } from "@/components/ui/toast"
-import useUpdateItem from "@/hooks/items/update-items"
+import useUpdateItem from "@/hooks/items/update-item"
+import useCreateItem from "@/hooks/items/create-item"
+import { faker } from "@faker-js/faker"
 
-export type ListItemDialogProps = {
-  item: Item
+type ListItemDialogProps = {
   isOpen: boolean
-  onOpenChange: (e: boolean) => void
-}
+  onOpenChange: (open: boolean) => void
+} & (
+  | {
+      mode: "create"
+      item?: never
+    }
+  | {
+      mode: "edit"
+      item: Item
+    }
+)
 
 export default function ListItemDialog({
+  mode,
   item,
   isOpen,
   onOpenChange,
 }: ListItemDialogProps) {
-  const [title, setTitle] = useState<string>(item.title)
-  const [description, setDescription] = useState<string>(item.description)
-  const [status, setStatus] = useState<string>(item.status)
-  const [label, setLabel] = useState<string>(item.label)
+  const [title, setTitle] = useState<string>(item?.title ?? "")
+  const [description, setDescription] = useState<string>(
+    item?.description ?? ""
+  )
+  const [status, setStatus] = useState<string>(item?.status ?? "not started")
+  const [label, setLabel] = useState<string>(item?.label ?? "")
 
-  const mutation = useUpdateItem()
+  const updateMutation = useUpdateItem()
+  const createMutation = useCreateItem()
 
+  const isPending =
+    (mode == "edit" && updateMutation.isPending) ||
+    (mode == "create" && createMutation.isPending)
+
+  async function submitForm() {
+    if (mode == "edit") {
+      const promise = updateMutation.mutateAsync({
+        id: item!.id,
+        itemUpdate: { title, description, status, label },
+      })
+      toast.promise(promise, {
+        loading: "Updating item...",
+        success: "Successfully updated item!",
+        error: "Failed to update item.",
+      })
+      await promise
+    } else {
+      const promise = createMutation.mutateAsync({
+        itemCreate: {
+          title,
+          description,
+          status,
+          label,
+          listId: `LIST-${faker.number.int({ min: 1000, max: 9999 })}`,
+        },
+      })
+      toast.promise(promise, {
+        loading: "Creating item...",
+        success: "Successfully created item!",
+        error: "Failed to create item.",
+      })
+      await promise
+    }
+
+    onOpenChange(false)
+    setTitle("")
+    setDescription("")
+    setStatus("not started")
+    setLabel("")
+  }
+
+  const dialogTitle = mode == "edit" ? "Edit item" : "Create item"
+  const submitLabel = mode == "edit" ? "Save changes" : "Submit"
   return (
     <Dialog
       open={isOpen}
       onOpenChange={(open) => {
-        if (!mutation.isPending) {
+        if (!isPending) {
           onOpenChange(open)
         }
       }}
     >
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          if (mutation.isSuccess) {
-            onOpenChange(false)
-          }
-        }}
-      >
+      <form>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
-            <DialogTitle>Edit item</DialogTitle>
+            <DialogTitle>{dialogTitle}</DialogTitle>
           </DialogHeader>
           <FieldGroup>
             <Field>
@@ -74,7 +124,7 @@ export default function ListItemDialog({
                 name="title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                disabled={mutation.isPending}
+                disabled={isPending}
               />
             </Field>
             <Field>
@@ -84,7 +134,7 @@ export default function ListItemDialog({
                 name="description"
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                disabled={mutation.isPending}
+                disabled={isPending}
               />
             </Field>
             <Field>
@@ -97,7 +147,7 @@ export default function ListItemDialog({
                     setStatus(e)
                   }
                 }}
-                disabled={mutation.isPending}
+                disabled={isPending}
               >
                 <SelectTrigger className="w-full">
                   <SelectValue />
@@ -124,7 +174,7 @@ export default function ListItemDialog({
                     setLabel(e)
                   }
                 }}
-                disabled={mutation.isPending}
+                disabled={isPending}
               >
                 <SelectTrigger className="w-full">
                   <SelectValue />
@@ -144,22 +194,8 @@ export default function ListItemDialog({
           </FieldGroup>
           <DialogFooter>
             <DialogClose render={<Button variant="outline">Cancel</Button>} />
-            <Button
-              type="submit"
-              disabled={mutation.isPending}
-              onClick={() => {
-                const promise = mutation.mutateAsync({
-                  id: item.id,
-                  itemUpdate: { title, description, status, label },
-                })
-                toast.promise(promise, {
-                  loading: "Updating item...",
-                  success: "Successfully updated item!",
-                  error: "Failed to update item.",
-                })
-              }}
-            >
-              {mutation.isPending ? <Spinner /> : "Save changes"}
+            <Button type="submit" disabled={isPending} onClick={submitForm}>
+              {isPending ? <Spinner /> : submitLabel}
             </Button>
           </DialogFooter>
         </DialogContent>

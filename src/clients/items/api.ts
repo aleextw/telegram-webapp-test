@@ -17,7 +17,7 @@ function sleep(ms: number) {
 }
 
 const items = Array.from({ length: 100 }, () => ({
-  id: `ITEM-${faker.number.int({ min: 1000, max: 9999 })}`,
+  id: faker.string.uuid(),
   title: faker.hacker.phrase().replace(/^./, (letter) => letter.toUpperCase()),
   description: faker.hacker
     .phrase()
@@ -36,10 +36,11 @@ export async function getItems() {
 }
 
 export async function createItem(item: ItemCreate): Promise<Item> {
+  await sleep(1000)
   const newItem = itemSchema.parse({
     ...itemCreateSchema.parse(item),
-    id: `ITEM-${faker.number.int({ min: 1000, max: 9999 })}`,
-    updatedAt: Date.now(),
+    id: faker.string.uuid(),
+    updatedAt: new Date(),
   })
   items.push(newItem)
   return newItem
