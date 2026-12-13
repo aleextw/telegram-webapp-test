@@ -1,1 +1,0 @@
-import{In as e,Vn as s}from"./index-Cjy_4gYj.js";var i=s();function n(){return(0,i.jsxs)("div",{className:"p-2",children:[(0,i.jsx)("h3",{children:"Welcome Home!"}),(0,i.jsx)(e,{to:"/items/mobile",children:"Mobile items"})]})}export{n as component};
