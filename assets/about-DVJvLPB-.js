@@ -1,1 +1,0 @@
-import{Bn as o}from"./index-SgJtcPN3.js";var n=o();function r(){return(0,n.jsx)("div",{className:"p-2",children:"Hello from About!"})}export{r as component};

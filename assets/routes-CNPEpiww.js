@@ -1,1 +1,0 @@
-import{Bn as e}from"./index-SgJtcPN3.js";var i=e();function s(){return(0,i.jsxs)("div",{className:"p-2",children:[(0,i.jsx)("h3",{children:"Welcome Home!"}),(0,i.jsx)("a",{href:"/items/mobile",children:"Mobile items"})]})}export{s as component};
