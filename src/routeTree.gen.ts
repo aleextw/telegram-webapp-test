@@ -11,8 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ItemsIndexRouteImport } from './routes/items/index'
 import { Route as ItemsMobileRouteImport } from './routes/items/mobile'
+import { Route as StatusesIndexRouteImport } from './routes/statuses/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,14 +24,14 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ItemsIndexRoute = ItemsIndexRouteImport.update({
-  id: '/items/',
-  path: '/items/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ItemsMobileRoute = ItemsMobileRouteImport.update({
   id: '/items/mobile',
   path: '/items/mobile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusesIndexRoute = StatusesIndexRouteImport.update({
+  id: '/statuses/',
+  path: '/statuses/',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -39,34 +39,34 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/items/mobile': typeof ItemsMobileRoute
-  '/items/': typeof ItemsIndexRoute
+  '/statuses/': typeof StatusesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/items/mobile': typeof ItemsMobileRoute
-  '/items': typeof ItemsIndexRoute
+  '/statuses': typeof StatusesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/items/mobile': typeof ItemsMobileRoute
-  '/items/': typeof ItemsIndexRoute
+  '/statuses/': typeof StatusesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/items/mobile' | '/items/'
+  fullPaths: '/' | '/about' | '/items/mobile' | '/statuses/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/items/mobile' | '/items'
-  id: '__root__' | '/' | '/about' | '/items/mobile' | '/items/'
+  to: '/' | '/about' | '/items/mobile' | '/statuses'
+  id: '__root__' | '/' | '/about' | '/items/mobile' | '/statuses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ItemsMobileRoute: typeof ItemsMobileRoute
-  ItemsIndexRoute: typeof ItemsIndexRoute
+  StatusesIndexRoute: typeof StatusesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,18 +85,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/items/': {
-      id: '/items/'
-      path: '/items'
-      fullPath: '/items/'
-      preLoaderRoute: typeof ItemsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/items/mobile': {
       id: '/items/mobile'
       path: '/items/mobile'
       fullPath: '/items/mobile'
       preLoaderRoute: typeof ItemsMobileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/statuses/': {
+      id: '/statuses/'
+      path: '/statuses'
+      fullPath: '/statuses/'
+      preLoaderRoute: typeof StatusesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -106,7 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ItemsMobileRoute: ItemsMobileRoute,
-  ItemsIndexRoute: ItemsIndexRoute,
+  StatusesIndexRoute: StatusesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

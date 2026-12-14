@@ -1,44 +1,27 @@
-import { CheckCircle, Circle, CircleOff, Timer } from "lucide-react"
+import {
+  CheckCircle,
+  Circle,
+  CircleOff,
+  Timer,
+  type LucideIcon,
+} from "lucide-react"
+import type { ComponentProps } from "react"
 
-export const labels = [
-  {
-    value: "groceries",
-    label: "Groceries",
-    color: "blue",
-  },
-  {
-    value: "misc",
-    label: "Miscellaneous",
-    color: "green",
-  },
-]
+const statusIcons: Record<string, LucideIcon> = {
+  circle: Circle,
+  timer: Timer,
+  "check-circle": CheckCircle,
+  "circle-off": CircleOff,
+}
 
-export const statuses = [
-  {
-    value: "not started",
-    label: "Not Started",
-    icon: Circle,
-    color: "red",
-  },
-  {
-    value: "in progress",
-    label: "In Progress",
-    icon: Timer,
-    color: "yellow",
-  },
-  {
-    value: "done",
-    label: "Done",
-    icon: CheckCircle,
-    color: "green",
-  },
-  {
-    value: "cancelled",
-    label: "Cancelled",
-    icon: CircleOff,
-    color: "purple",
-  },
-]
+export function StatusIcon({
+  name,
+  ...props
+}: { name: string } & ComponentProps<LucideIcon>) {
+  const Icon = statusIcons[name] ?? Circle
+
+  return <Icon className="size-4" {...props} />
+}
 
 export const badgeColors: Record<string, string> = {
   blue: "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300",

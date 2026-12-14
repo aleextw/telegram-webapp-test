@@ -6,13 +6,12 @@ import {
   ItemFooter,
   ItemTitle,
 } from "@/components/ui/item"
-import type { Item as ItemSchema } from "@/data/items/schema"
+import type { Item as ItemSchema, Label, Status } from "@/data/items/schema"
 import { ChevronRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { badgeColors, labels } from "@/data/items/data"
+import { badgeColors, StatusIcon } from "@/data/items/data"
 import ListItemDialog from "./list-item-dialog"
 import { useState } from "react"
-import { statuses } from "@/data/items/data"
 import { formatDate } from "@/utils/datetime"
 import { motion, useReducedMotion } from "motion/react"
 
@@ -25,9 +24,11 @@ import {
 import useUpdateItem from "@/hooks/items/update-item"
 export type ListItemProps = {
   item: ItemSchema
+  statuses: Status[]
+  labels: Label[]
 }
 
-export default function ListItem({ item }: ListItemProps) {
+export default function ListItem({ item, statuses, labels }: ListItemProps) {
   const [isOpen, setIsOpen] = useState(false)
   const shouldReduceMotion = useReducedMotion()
 
@@ -43,11 +44,6 @@ export default function ListItem({ item }: ListItemProps) {
   async function markAsCancelled() {
     mutation.mutate({ id: item.id, itemUpdate: { status: "cancelled" } })
   }
-
-  const DoneIcon = statuses.find((status) => status.value === "done")?.icon
-  const CancelIcon = statuses.find(
-    (status) => status.value === "cancelled"
-  )?.icon
 
   return (
     <SwipeItem
@@ -69,7 +65,12 @@ export default function ListItem({ item }: ListItemProps) {
           className="rounded-xl bg-sky-500 text-white"
           onClick={markAsDone}
         >
-          {DoneIcon && <DoneIcon />}
+          <StatusIcon
+            name={
+              statuses.find((status) => status.value === "done")?.icon ||
+              "check-circle"
+            }
+          />
           Done
         </SwipeAction>
       </SwipeActions>
@@ -79,7 +80,12 @@ export default function ListItem({ item }: ListItemProps) {
           className="rounded-xl bg-red-500 text-white"
           onClick={markAsCancelled}
         >
-          {CancelIcon && <CancelIcon />}
+          <StatusIcon
+            name={
+              statuses.find((status) => status.value === "cancelled")?.icon ||
+              "circle-off"
+            }
+          />
           Cancel
         </SwipeAction>
       </SwipeActions>
@@ -93,7 +99,10 @@ export default function ListItem({ item }: ListItemProps) {
           <ItemActions>
             <Badge className={badgeColors[status?.color || "blue"]}>
               {status?.icon && (
-                <status.icon className="size-4 text-muted-foreground" />
+                <StatusIcon
+                  name={status.icon}
+                  className="size-4 text-muted-foreground"
+                />
               )}
               {status?.label || ""}
             </Badge>
@@ -119,6 +128,8 @@ export default function ListItem({ item }: ListItemProps) {
             item={item}
             isOpen={isOpen}
             onOpenChange={setIsOpen}
+            labels={labels}
+            statuses={statuses}
           />
         </Item>
       </SwipeContent>

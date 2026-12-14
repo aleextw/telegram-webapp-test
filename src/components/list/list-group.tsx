@@ -1,7 +1,7 @@
 import { ItemGroup, ItemSeparator } from "@/components/ui/item"
 import ListItem from "@/components/list/list-item"
 import { Fragment } from "react/jsx-runtime"
-import type { Item } from "@/data/items/schema"
+import type { Item, Label, Status } from "@/data/items/schema"
 import ListSearchBar from "./list-search-bar"
 import { useState } from "react"
 import { ScrollArea } from "@/components/ui/scroll-area"
@@ -10,7 +10,13 @@ import ListItemDialog from "./list-item-dialog"
 import { AnimatePresence } from "motion/react"
 import { SwipeRoot } from "@/components/swipe-actions"
 
-export default function ListGroup({ items }: { items: Item[] }) {
+export type ListGroupProps = {
+  items: Item[]
+  labels: Label[]
+  statuses: Status[]
+}
+
+export default function ListGroup({ items, labels, statuses }: ListGroupProps) {
   const [filter, setFilter] = useState<[string, Set<string>, Set<string>]>([
     "",
     new Set(["not started", "done"]),
@@ -25,6 +31,8 @@ export default function ListGroup({ items }: { items: Item[] }) {
         onSearch={(query, statusFilter, labelFilter) => {
           setFilter([query, statusFilter, labelFilter])
         }}
+        labels={labels}
+        statuses={statuses}
       />
       <ScrollArea className="h-[calc(100vh-7rem)] w-full shrink-0">
         <SwipeRoot render={<ul role="list" />}>
@@ -40,7 +48,7 @@ export default function ListGroup({ items }: { items: Item[] }) {
               })
               .map((item, index, arr) => (
                 <Fragment key={item.id}>
-                  <ListItem item={item} />
+                  <ListItem item={item} labels={labels} statuses={statuses} />
                   {index < arr.length - 1 && <ItemSeparator />}
                 </Fragment>
               ))}
@@ -52,6 +60,8 @@ export default function ListGroup({ items }: { items: Item[] }) {
         mode={"create"}
         isOpen={isOpen}
         onOpenChange={setIsOpen}
+        labels={labels}
+        statuses={statuses}
       />
     </ItemGroup>
   )

@@ -1,10 +1,8 @@
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import type { Item } from "@/data/items/schema"
+import type { Item, Label, Status } from "@/data/items/schema"
 import { useState } from "react"
 import ListSearchBarFilter from "./list-search-bar-status-filter"
-
-import { statuses, labels } from "@/data/items/data"
 
 export type ListSearchBarProps = {
   items: Item[]
@@ -13,11 +11,20 @@ export type ListSearchBarProps = {
     statusFilter: Set<string>,
     labelFilter: Set<string>
   ) => void
+  statuses: Status[]
+  labels: Label[]
 }
 
-export default function ListSearchBar({ items, onSearch }: ListSearchBarProps) {
+export default function ListSearchBar({
+  items,
+  onSearch,
+  statuses,
+  labels,
+}: ListSearchBarProps) {
   const [query, setQuery] = useState("")
-  const [statusFilter, setStatusFilter] = useState<Set<string>>(new Set())
+  const [statusFilter, setStatusFilter] = useState<Set<string>>(
+    new Set(["done", "not started"])
+  )
   const [labelFilter, setLabelFilter] = useState<Set<string>>(new Set())
 
   return (
@@ -34,6 +41,7 @@ export default function ListSearchBar({ items, onSearch }: ListSearchBarProps) {
         title="Status"
         items={items}
         filters={statuses}
+        filterValue={statusFilter}
         onFilterChange={(newStatusFilter) => {
           setStatusFilter(newStatusFilter)
           onSearch?.(query, newStatusFilter, labelFilter)
@@ -42,11 +50,8 @@ export default function ListSearchBar({ items, onSearch }: ListSearchBarProps) {
       <ListSearchBarFilter
         title="Label"
         items={items}
-        filters={labels.map((label) => ({
-          value: label.value,
-          label: label.label,
-          icon: undefined,
-        }))}
+        filters={labels}
+        filterValue={labelFilter}
         onFilterChange={(newLabelFilter) => {
           setLabelFilter(newLabelFilter)
           onSearch?.(query, statusFilter, newLabelFilter)

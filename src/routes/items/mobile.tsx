@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { Spinner } from "@/components/ui/spinner"
-import { getItems } from "@/clients/items/api"
+import { getItems, getLabels, getStatuses } from "@/clients/items/api"
 import { useQuery } from "@tanstack/react-query"
 import ListGroup from "@/components/list/list-group"
+import LoadingSpinner from "@/components/loading/loading-spinner"
 
 export const Route = createFileRoute("/items/mobile")({
   staticData: {
@@ -13,25 +13,50 @@ export const Route = createFileRoute("/items/mobile")({
 
 function ItemsPage() {
   const {
-    isPending,
-    isError,
+    isPending: isItemsPending,
+    isError: isItemsError,
     data: items,
-    error,
+    error: itemsError,
   } = useQuery({
     queryKey: ["items"],
     queryFn: getItems,
   })
 
-  if (isPending) {
-    return <Spinner />
+  const {
+    isPending: isLabelsPending,
+    isError: isLabelsError,
+    data: labels,
+    error: labelsError,
+  } = useQuery({ queryKey: ["labels"], queryFn: getLabels })
+
+  const {
+    isPending: isStatusesPending,
+    isError: isStatusesError,
+    data: statuses,
+    error: statusesError,
+  } = useQuery({ queryKey: ["statuses"], queryFn: getStatuses })
+
+  if (isItemsPending || isLabelsPending || isStatusesPending) {
+    return <LoadingSpinner />
   }
 
-  if (isError) {
-    return <span>Error: {error.message}</span>
+  if (isItemsError || isLabelsError || isStatusesError) {
+    return (
+      <span>
+        Error:{" "}
+        {isItemsError
+          ? itemsError.message
+          : isLabelsError
+            ? labelsError.message
+            : isStatusesError
+              ? statusesError.message
+              : ""}
+      </span>
+    )
   }
   return (
     <div className="flex h-full flex-1 flex-col gap-2 p-2 pt-0">
-      <ListGroup items={items} />
+      <ListGroup items={items} labels={labels} statuses={statuses} />
     </div>
   )
 }

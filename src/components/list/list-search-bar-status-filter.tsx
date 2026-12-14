@@ -1,5 +1,5 @@
 import { cn } from "cn"
-import { Check, PlusCircle, type LucideIcon } from "lucide-react"
+import { Check, PlusCircle } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -19,28 +19,27 @@ import {
 } from "@/components/ui/popover"
 import { Separator } from "@/components/ui/separator"
 
-import { type Item } from "@/data/items/schema"
-import { useState } from "react"
+import { type Item, type Status, type Label } from "@/data/items/schema"
+import { StatusIcon } from "@/data/items/data"
 
 export type ListSearchBarFilterProps = {
   title: string
   items: Item[]
-  filters: { value: string; label: string; icon: LucideIcon | undefined }[]
+  filterValue: Set<string>
   onFilterChange?: (filterValue: Set<string>) => void
-}
+} & ({ filters: Status[] } | { filters: Label[] })
 
 export default function ListSearchBarFilter({
   title,
   items,
   filters,
+  filterValue,
   onFilterChange,
 }: ListSearchBarFilterProps) {
   const frequency = new Map<string, number>()
   items.forEach((item) => {
     frequency.set(item.status, (frequency.get(item.status) || 0) + 1)
   })
-
-  const [filterValue, setFilterValue] = useState<Set<string>>(new Set())
 
   return (
     <Popover>
@@ -103,9 +102,6 @@ export default function ListSearchBarFilter({
                         filterValue.add(option.value)
                       }
                       const filterValues = new Set(filterValue)
-                      setFilterValue(
-                        filterValues.size > 0 ? filterValues : new Set()
-                      )
                       onFilterChange?.(filterValues)
                     }}
                   >
@@ -119,8 +115,11 @@ export default function ListSearchBarFilter({
                     >
                       <Check className="size-3.5 text-primary-foreground" />
                     </div>
-                    {option.icon && (
-                      <option.icon className="size-4 text-muted-foreground" />
+                    {"icon" in option && option.icon && (
+                      <StatusIcon
+                        name={option.icon}
+                        className="size-4 text-muted-foreground"
+                      />
                     )}
                     <span>{option.label}</span>
                     {frequency.get(option.value) && (
@@ -137,7 +136,7 @@ export default function ListSearchBarFilter({
                 <CommandSeparator />
                 <CommandGroup>
                   <CommandItem
-                    onSelect={() => setFilterValue(new Set())}
+                    onSelect={() => onFilterChange?.(new Set())}
                     className="justify-center text-center"
                   >
                     Clear filters

@@ -25,9 +25,16 @@ export type ItemUpdate = z.infer<typeof itemUpdateSchema>
 export const labelSchema = z.object({
   value: z.string(),
   label: z.string(),
+  color: z.string(),
 })
+
+export type Label = z.infer<typeof labelSchema>
 
 export const statusSchema = z.object({
   value: z.string(),
   label: z.string(),
+  icon: z.string(),
+  color: z.string(),
 })
+
+export type Status = z.infer<typeof statusSchema>

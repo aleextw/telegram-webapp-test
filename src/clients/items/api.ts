@@ -10,8 +10,45 @@ import {
 } from "@/data/items/schema"
 import { faker } from "@faker-js/faker"
 
-import { statuses, labels } from "@/data/items/data"
+export const labels = [
+  {
+    value: "groceries",
+    label: "Groceries",
+    color: "blue",
+  },
+  {
+    value: "misc",
+    label: "Miscellaneous",
+    color: "green",
+  },
+]
 
+export const statuses = [
+  {
+    value: "not started",
+    label: "Not Started",
+    icon: "circle",
+    color: "red",
+  },
+  {
+    value: "in progress",
+    label: "In Progress",
+    icon: "timer",
+    color: "yellow",
+  },
+  {
+    value: "done",
+    label: "Done",
+    icon: '"check-circle',
+    color: "green",
+  },
+  {
+    value: "cancelled",
+    label: "Cancelled",
+    icon: "circle-off",
+    color: "purple",
+  },
+]
 function sleep(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
@@ -29,6 +66,7 @@ const items = Array.from({ length: 100 }, () => ({
 }))
 
 export async function getItems() {
+  await sleep(1000)
   return z
     .array(itemSchema)
     .parse(items)
@@ -69,4 +107,12 @@ export async function deleteItem(id: string): Promise<boolean> {
   return true
 }
 
-export async function getLabels() {}
+export async function getLabels() {
+  await sleep(1000)
+  return labels
+}
+
+export async function getStatuses() {
+  await sleep(1000)
+  return statuses
+}

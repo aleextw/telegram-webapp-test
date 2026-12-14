@@ -20,9 +20,8 @@ import { Field, FieldGroup } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import type { Item } from "@/data/items/schema"
+import type { Item, Label as LabelSchema, Status } from "@/data/items/schema"
 import { useState } from "react"
-import { statuses, labels } from "@/data/items/data"
 import { Spinner } from "../ui/spinner"
 import { toast } from "@/components/ui/toast"
 import useUpdateItem from "@/hooks/items/update-item"
@@ -32,6 +31,8 @@ import { faker } from "@faker-js/faker"
 type ListItemDialogProps = {
   isOpen: boolean
   onOpenChange: (open: boolean) => void
+  labels: LabelSchema[]
+  statuses: Status[]
 } & (
   | {
       mode: "create"
@@ -48,6 +49,8 @@ export default function ListItemDialog({
   item,
   isOpen,
   onOpenChange,
+  labels,
+  statuses,
 }: ListItemDialogProps) {
   const [title, setTitle] = useState<string>(item?.title ?? "")
   const [description, setDescription] = useState<string>(
