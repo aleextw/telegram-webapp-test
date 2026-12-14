@@ -1,0 +1,1 @@
+import{Dn as e,Tn as s}from"./index-CK95YR39.js";var i=e();function n(){return(0,i.jsxs)("div",{className:"p-2",children:[(0,i.jsx)("h3",{children:"Welcome Home!"}),(0,i.jsx)(s,{to:"/items/mobile",children:"Mobile items"})]})}export{n as component};
