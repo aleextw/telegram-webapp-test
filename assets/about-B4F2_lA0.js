@@ -1,0 +1,1 @@
+import{Dn as o}from"./index-DJ8MTs-F.js";var n=o();function r(){return(0,n.jsx)("div",{className:"p-2",children:"Hello from About!"})}export{r as component};

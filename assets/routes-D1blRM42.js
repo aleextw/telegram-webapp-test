@@ -1,0 +1,1 @@
+import{Dn as s,Tn as e}from"./index-DJ8MTs-F.js";var i=s();function n(){return(0,i.jsxs)("div",{className:"p-2",children:[(0,i.jsx)("h3",{children:"Welcome Home!"}),(0,i.jsxs)("div",{className:"flex flex-col",children:[(0,i.jsx)(e,{to:"/items",children:"Mobile items"}),(0,i.jsx)(e,{to:"/statuses",children:"Statuses"})]})]})}export{n as component};
